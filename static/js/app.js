@@ -276,7 +276,12 @@
 
   // Day tabs: keep the selected day visible when the strip scrolls sideways.
   var onTab = document.querySelector(".day-tab.is-on");
-  if (onTab && onTab.scrollIntoView) onTab.scrollIntoView({ block: "nearest", inline: "center" });
+  // Scrolls only the strip (not the page) and never past its start, so "All" isn't cut off.
+  var dayStrip = onTab && onTab.closest(".days");
+  if (dayStrip) {
+    var want = onTab.offsetLeft - dayStrip.offsetLeft - (dayStrip.clientWidth - onTab.offsetWidth) / 2;
+    dayStrip.scrollLeft = Math.max(0, want);
+  }
 
   // Loading feedback: a thin bar at the top while the next page loads (shows on slow mobile data).
   var loadbar = document.querySelector(".loadbar");
