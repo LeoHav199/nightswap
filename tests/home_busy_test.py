@@ -40,10 +40,10 @@ ok("Far Away" in page.split('class="coming-up"')[1] if 'class="coming-up"' in pa
 ok("Got a ticket you can&#39;t use?" in page and "Be the first to sell" not in page and "No tickets yet" not in page, "a slim seller line instead of the big empty box, and no 'No tickets yet' on the cards")
 ok("home-stats" not in page, "2 events this week: too few, so no numbers line")
 tab = re.search(r'<a class="day-tab[^"]*"[^>]*href="[^"]*day=%s[^"]*"[^>]*>.*?</a>' % d1, page, re.S)
-ok(tab and "day-dot" in tab.group(0) and "is-empty" not in tab.group(0), "a day with an event gets a dot and isn't greyed out")
+ok(tab and "is-empty" not in tab.group(0), "a day with an event is not greyed out")
 empty_day = (date.today() + timedelta(days=5)).isoformat()
 tab = re.search(r'<a class="day-tab[^"]*"[^>]*href="[^"]*day=%s[^"]*"[^>]*>.*?</a>' % empty_day, page, re.S)
-ok(tab and "is-empty" in tab.group(0) and "day-dot" not in tab.group(0), "a day without events stays greyed out")
+ok(tab and "is-empty" in tab.group(0), "a day without events stays greyed out")
 
 for i in range(3):
     add("Extra %d" % i, 4)

@@ -86,7 +86,6 @@
         {% set label = t('today') if loop.first else (t('tomorrow') if loop.index == 2 else fmt_date(tab.date, 'dow')) %}
         <li><a class="day-tab {{ 'is-on' if day == tab.key }} {{ 'is-empty' if not tab.events }}" href="{{ url_for('index', day=tab.key, q=q or None, cat=cat or None) }}"{% if tab.events %} aria-label="{{ label }} {{ tab.date[8:10]|int }}: {{ t('day_events', n=tab.events) }}"{% endif %}>
           <span class="day-dow">{{ label }}</span><span class="day-num">{{ tab.date[8:10]|int }}</span>
-          {% if tab.events %}<span class="day-dot {{ 'has-tickets' if tab.count }}" aria-hidden="true"></span>{% endif %}
         </a></li>
       {% endfor %}
       {% if later %}<li><a class="day-tab {{ 'is-on' if day == 'later' }}" href="{{ url_for('index', day='later', q=q or None, cat=cat or None) }}"><span class="day-dow">{{ t('later') }}</span><span class="day-n">{{ t('tickets_short_one') if later == 1 else t('tickets_short', n=later) }}</span></a></li>{% endif %}
